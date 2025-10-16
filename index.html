@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Document</title>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body> 
+  <div class="head"> 
+       <h1>Whatever the result remember grade is just a number!</h1><br>
+       <h2> lets calculate your grade</h2>
+       </div>
+
+  <div class="container"> 
+    <h2> <label>Attendance (25%)</label>
+    <input type="number" id="attendance" placeholder></h2><br>
+
+    <h2> <label>Quiz (25%)</label>
+    <input type="number" id="quiz" placeholder > <h2> <br>
+
+    <h2> <label>Exam (50%)</label>
+    <input type="number" id="exam" placeholder><h2> <br>
+
+    <h2> <button onclick="computeGrade()">Compute</button><h2> 
+
+    <div id="result"></div>
+  </div>
+  </div>
+
+  <script>
+    function computeGrade() {
+      let attendance = parseFloat(document.getElementById("attendance").value) || 0;
+      let quiz = parseFloat(document.getElementById("quiz").value) || 0;
+      let exam = parseFloat(document.getElementById("exam").value) || 0;
+
+      let finalGrade = (attendance * 0.25) + (quiz * 0.25) + (exam * 0.50);
+ 
+      document.getElementById("result").innerHTML = "Final Grade: " + finalGrade.toFixed(2);
+ 
+      console.log("Attendance:", attendance);
+      console.log("Quiz:", quiz);
+      console.log("Exam:", exam);
+      console.log("Final Grade:", finalGrade.toFixed(2));
+    }
+  </script>
+
+    
+</body>
+</html>
